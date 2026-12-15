@@ -4,5 +4,6 @@ module com.example.doctortecno {
     requires java.sql;
 
     opens com.example.doctortecno to javafx.fxml;
+    opens com.example.doctortecno.controller to javafx.fxml;
     exports com.example.doctortecno;
 }
