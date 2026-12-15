@@ -1,22 +1,24 @@
 package com.example.doctortecno.model;
-
+/**
+ * Representa al cliente propietario del equipo ingresado a servicio técnico.
+ * <p>
+ * El identificador ({@code id}) distingue a cada cliente almacenado en la base
+ * de datos; mientras no haya sido registrado, su valor es 0.
+ */
 public class Cliente {
+
     private int id;
     private String rut;
     private String nombre;
     private String telefono;
 
-    public Cliente(String rut, String nombre, String telefono) {
-        this.rut = rut;
-        this.nombre = nombre;
-        this.telefono = telefono;
+    public Cliente() {
     }
 
-    public Cliente(int id, String rut, String nombre, String telefono) {
-        this.id = id;
-        this.rut = rut;
-        this.nombre = nombre;
-        this.telefono = telefono;
+    public Cliente(String rut, String nombre, String telefono) {
+        setRut(rut);
+        setNombre(nombre);
+        setTelefono(telefono);
     }
 
     public int getId() {
@@ -32,7 +34,10 @@ public class Cliente {
     }
 
     public void setRut(String rut) {
-        this.rut = rut;
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new IllegalArgumentException("RUT del cliente: es obligatorio.");
+        }
+        this.rut = rut.trim();
     }
 
     public String getNombre() {
@@ -40,7 +45,10 @@ public class Cliente {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nombre del cliente: es obligatorio.");
+        }
+        this.nombre = nombre.trim();
     }
 
     public String getTelefono() {
@@ -48,6 +56,22 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = telefono;
+        if (telefono == null || telefono.trim().isEmpty()) {
+            throw new IllegalArgumentException("Teléfono: es obligatorio.");
+        }
+        String limpio = telefono.trim();
+        if (limpio.length() != 9 || !sonSoloNumeros(limpio)) {
+            throw new IllegalArgumentException("Teléfono: debe tener exactamente 9 dígitos");
+        }
+        this.telefono = limpio;
+    }
+
+    private boolean sonSoloNumeros(String texto) {
+        for (int i = 0; i < texto.length(); i++) {
+            if (!Character.isDigit(texto.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
