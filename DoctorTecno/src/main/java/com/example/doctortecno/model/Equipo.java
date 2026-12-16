@@ -22,7 +22,7 @@ public abstract class Equipo {
 
     protected Equipo() {
     }
-
+    /** Constructor base que asigna y valida los atributos comunes mediante sus setters. */
     protected Equipo(Cliente cliente, String codigo, String numeroSerie, String marca,
                      String modelo, String falla, double costoRepuestos, String estado) {
         setCliente(cliente);
@@ -47,6 +47,7 @@ public abstract class Equipo {
         return cliente;
     }
 
+    /** Valida que la orden tenga un cliente asociado. */
     public void setCliente(Cliente cliente) {
         if (cliente == null) {
             throw new IllegalArgumentException("Cliente: debe ingresar los datos del cliente.");
@@ -59,14 +60,18 @@ public abstract class Equipo {
     }
 
     public void setCodigo(String codigo) {
+        // Valida si el codigo es vacio y tiene que el usuario ingresar un codigo
         if (codigo == null || codigo.trim().isEmpty()) {
             throw new IllegalArgumentException("Código: es obligatorio.");
         }
         String limpio = codigo.trim();
+        // Valida el prefijo 'DT-' y el largo total de 7 caracteres (DT-XXXX)
         if (limpio.length() != 7 || !limpio.startsWith("DT-")) {
             throw new IllegalArgumentException("Código: debe tener el formato DT-XXXX (ejemplo: DT-0001).");
         }
+
         for (int i = 3; i < limpio.length(); i++) {
+            // Verifica que los últimos 4 caracteres sean numéricos
             if (!Character.isDigit(limpio.charAt(i))) {
                 throw new IllegalArgumentException("Código: debe terminar en 4 números (ejemplo: DT-0001).");
             }
@@ -78,6 +83,7 @@ public abstract class Equipo {
         return numeroSerie;
     }
 
+    /** Valida que el número de serie no esté vacío. */
     public void setNumeroSerie(String numeroSerie) {
         if (numeroSerie == null || numeroSerie.trim().isEmpty()) {
             throw new IllegalArgumentException("Número de serie: es obligatorio.");
@@ -88,7 +94,7 @@ public abstract class Equipo {
     public String getMarca() {
         return marca;
     }
-
+    /** Valida que la marca no esté vacía. */
     public void setMarca(String marca) {
         if (marca == null || marca.trim().isEmpty()) {
             throw new IllegalArgumentException("Marca: es obligatoria.");
@@ -99,7 +105,7 @@ public abstract class Equipo {
     public String getModelo() {
         return modelo;
     }
-
+    /** Valida que el modelo no esté vacío. */
     public void setModelo(String modelo) {
         if (modelo == null || modelo.trim().isEmpty()) {
             throw new IllegalArgumentException("Modelo: es obligatorio.");
@@ -110,7 +116,7 @@ public abstract class Equipo {
     public String getFalla() {
         return falla;
     }
-
+    /** Valida que la descripción de la falla no esté vacía. */
     public void setFalla(String falla) {
         if (falla == null || falla.trim().isEmpty()) {
             throw new IllegalArgumentException("Falla: debe describir el problema del equipo.");
@@ -121,7 +127,7 @@ public abstract class Equipo {
     public double getCostoRepuestos() {
         return costoRepuestos;
     }
-
+    /** Valida que el costo de repuestos no sea negativo. */
     public void setCostoRepuestos(double costoRepuestos) {
         if (costoRepuestos < 0) {
             throw new IllegalArgumentException("Costo de repuestos: no puede ser negativo.");
@@ -132,7 +138,7 @@ public abstract class Equipo {
     public String getEstado() {
         return estado;
     }
-
+    /** Valida que el estado de la orden no esté vacío. */
     public void setEstado(String estado) {
         if (estado == null || estado.trim().isEmpty()) {
             throw new IllegalArgumentException("Estado: es obligatorio.");

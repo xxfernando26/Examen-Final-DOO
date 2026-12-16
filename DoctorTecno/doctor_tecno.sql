@@ -28,7 +28,7 @@ CREATE TABLE orden_reparacion (
         REFERENCES tipo_equipo(id),
     FOREIGN KEY (cliente_id)
         REFERENCES cliente(id)
-)
+);
 -- Tabla con los datos propios de los notebooks
 CREATE TABLE notebook (
     orden_id INT PRIMARY KEY,
@@ -45,3 +45,7 @@ CREATE TABLE celular (
     FOREIGN KEY (orden_id)
         REFERENCES orden_reparacion(id)
 );
+
+-- Insertar tipos de equipo base (catálogo necesario para las llaves foráneas)
+    INSERT INTO tipo_equipo VALUES (1, 'Notebook');
+    INSERT INTO tipo_equipo VALUES (2, 'Celular');

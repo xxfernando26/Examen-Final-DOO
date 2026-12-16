@@ -14,7 +14,9 @@ public class Cliente {
 
     public Cliente() {
     }
-
+    /**
+     * Constructor principal: recibe los datos y los pasa por los setters para validarlos.
+     */
     public Cliente(String rut, String nombre, String telefono) {
         setRut(rut);
         setNombre(nombre);
@@ -32,7 +34,7 @@ public class Cliente {
     public String getRut() {
         return rut;
     }
-
+    // Valida que el RUT no venga vacío y guarda el texto sin espacios en los bordes
     public void setRut(String rut) {
         if (rut == null || rut.trim().isEmpty()) {
             throw new IllegalArgumentException("RUT del cliente: es obligatorio.");
@@ -44,6 +46,7 @@ public class Cliente {
         return nombre;
     }
 
+    // Valida que el nombre no venga vacío y guarda el texto sin espacios en los bordes
     public void setNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("Nombre del cliente: es obligatorio.");
@@ -60,12 +63,13 @@ public class Cliente {
             throw new IllegalArgumentException("Teléfono: es obligatorio.");
         }
         String limpio = telefono.trim();
+        // Valida que el teléfono no esté vacío, tenga 9 caracteres y sean solo números
         if (limpio.length() != 9 || !sonSoloNumeros(limpio)) {
             throw new IllegalArgumentException("Teléfono: debe tener exactamente 9 dígitos");
         }
         this.telefono = limpio;
     }
-
+    /** Verifica carácter por carácter que la cadena contenga únicamente números. */
     private boolean sonSoloNumeros(String texto) {
         for (int i = 0; i < texto.length(); i++) {
             if (!Character.isDigit(texto.charAt(i))) {

@@ -21,10 +21,12 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        // Busca la ruta del archivo FXML dentro de la carpeta resources
         URL vista = App.class.getResource(VISTA_PRINCIPAL);
         if (vista == null) {
             throw new IllegalStateException("No se encontró la vista principal: " + VISTA_PRINCIPAL);
         }
+        // Carga la interfaz gráfica, asigna título y escena, y muestra la ventana
         Parent root = FXMLLoader.load(vista);
         stage.setTitle("Servicio Técnico DoctorTecno");
         stage.setScene(new Scene(root));

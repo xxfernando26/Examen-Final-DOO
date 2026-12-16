@@ -95,7 +95,7 @@ public class MainController {
 
         cargarOrdenes();
     }
-
+    /** Vincula cada columna de la tabla con los atributos y métodos de Equipo. */
     private void configurarTabla() {
         colCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCodigo()));
         colTipo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTipo()));
@@ -108,7 +108,7 @@ public class MainController {
         colGarantia.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getDiasGarantia() + " días"));
         colCosto.setCellValueFactory(d -> new SimpleDoubleProperty(d.getValue().calcularCostoTotal()));
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado()));
-
+        // Formatea el costo total en pesos chilenos (ej: $37.000)
         NumberFormat formatoPesos = NumberFormat.getIntegerInstance(Locale.forLanguageTag("es-CL"));
         colCosto.setCellFactory(columna -> new TableCell<>() {
             @Override
@@ -125,10 +125,8 @@ public class MainController {
         tablaOrdenes.setItems(ordenes);
     }
 
-    // ----------------------------------------------------------------------
-    // Acciones de los botones
-    // ----------------------------------------------------------------------
 
+    // Acciones de los botones
     /** Registra una orden nueva o guarda los cambios de la orden en edición. */
     @FXML
     private void onRegistrar() {
@@ -142,13 +140,16 @@ public class MainController {
 
         try {
             if (ordenEnEdicion == null) {
+                // Modo creación: verifica que el código no esté duplicado antes de insertar
                 if (dao.existeCodigo(equipo.getCodigo())) {
                     mostrarMensaje("Ya existe una orden registrada con el código " + equipo.getCodigo() + ".");
                     return;
                 }
                 dao.insertar(equipo);
                 mostrarMensaje("Orden " + equipo.getCodigo() + " (" + equipo.getTipo() + ") registrada correctamente.");
+
             } else {
+                // Modo edición: conserva el ID y el estado actual de la orden
                 equipo.setId(ordenEnEdicion.getId());
                 equipo.setEstado(ordenEnEdicion.getEstado());
                 dao.actualizar(equipo);
@@ -173,6 +174,7 @@ public class MainController {
         }
 
         ordenEnEdicion = seleccionada;
+        // Bloquea campos clave (tipo, código y RUT) para mantener integridad en la edición
         cmbTipo.setValue(seleccionada.getTipo());
         cmbTipo.setDisable(true);
         txtCodigo.setText(seleccionada.getCodigo());
@@ -188,7 +190,7 @@ public class MainController {
         txtModelo.setText(seleccionada.getModelo());
         txtFalla.setText(seleccionada.getFalla());
         txtCostoRepuestos.setText(String.valueOf((int) seleccionada.getCostoRepuestos()));
-
+        // Bloquea campos clave (tipo, código y RUT) para mantener integridad en la edición
         if (seleccionada instanceof Notebook) {
             Notebook nb = (Notebook) seleccionada;
             txtRamGb.setText(String.valueOf(nb.getRamGb()));
@@ -216,6 +218,7 @@ public class MainController {
         String actual = seleccionada.getEstado();
         String siguiente;
 
+        // Flujo secuencial de estados de la orden
         if (actual.equals("Recibido")) {
             siguiente = "En reparación";
         } else if (actual.equals("En reparación")) {
@@ -252,7 +255,7 @@ public class MainController {
             mostrarMensaje("Debe seleccionar una orden de la tabla para eliminarla.");
             return;
         }
-
+    // Regla de negocio: solo se permite eliminar órdenes que aún no entran a taller
         if (!seleccionada.getEstado().equals("Recibido")) {
             mostrarMensaje("Solo se pueden eliminar órdenes que estén en estado 'Recibido'.");
             return;
@@ -367,7 +370,7 @@ public class MainController {
         return new Celular(cliente, codigo, serie, marca, modelo, falla,
                 costoRepuestos, "Recibido", txtImei.getText(), chkSoloSoftware.isSelected());
     }
-
+    /** Convierte y valida el campo de costo de repuestos (asume 0 si queda vacío). */
     private double leerCostoRepuestos() {
         String texto = txtCostoRepuestos.getText().trim();
         if (texto.isEmpty()) {
@@ -384,7 +387,7 @@ public class MainController {
         }
         return costo;
     }
-
+    /** Convierte y valida que la memoria RAM sea un entero entre 4 y 64 GB. */
     private int leerRamGb() {
         int ram;
         try {
@@ -432,7 +435,7 @@ public class MainController {
         btnCancelar.setDisable(true);
         tablaOrdenes.getSelectionModel().clearSelection();
     }
-
+    /** Actualiza la etiqueta inferior de estado con el mensaje indicado. */
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
     }
